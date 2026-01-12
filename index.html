@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koperasi SMAN 1 Tolitoli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .sidebar-item {
+      transition: all 0.2s ease;
+    }
+    .sidebar-item:hover {
+      transform: translateX(4px);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(0,0,0,0.15);
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stat-card {
+      background: linear-gradient(135deg, var(--card-start) 0%, var(--card-end) 100%);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      ring: 2px;
+    }
+    .btn-primary {
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: scale(1.02);
+    }
+    .toast {
+      animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(100%); opacity: 0; }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-slate-100">
+  <div id="app" class="h-full overflow-auto"><!-- Login Page -->
+   <div id="login-page" class="h-full flex items-center justify-center p-4" style="background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md fade-in">
+     <div class="text-center mb-8">
+      <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+       <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+       </svg>
+      </div>
+      <h1 id="login-school-name" class="text-2xl font-bold text-slate-800">SMA Negeri 1 Tolitoli</h1>
+      <p id="login-koperasi-name" class="text-emerald-600 font-semibold mt-1">Koperasi Siswa</p>
+      <p class="text-slate-500 text-sm mt-2">Sistem Manajemen Koperasi Sekolah</p>
+     </div>
+     <form id="login-form" class="space-y-5">
+      <div><label for="username" class="block text-sm font-medium text-slate-700 mb-2">Username</label> <input type="text" id="username" placeholder="Masukkan username" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+      </div>
+      <div><label for="password" class="block text-sm font-medium text-slate-700 mb-2">Password</label> <input type="password" id="password" placeholder="Masukkan password" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+      </div>
+      <div id="login-error" class="text-red-500 text-sm hidden">
+       Username atau password salah!
+      </div><button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white py-3 rounded-xl font-semibold hover:from-emerald-600 hover:to-teal-700 transition shadow-lg btn-primary"> Masuk </button>
+     </form>
+     <div class="mt-6 text-center text-sm text-slate-500">
+      <p>Demo: admin / admin123</p>
+     </div>
+    </div>
+   </div><!-- Dashboard -->
+   <div id="dashboard-page" class="h-full hidden">
+    <div class="flex h-full"><!-- Sidebar -->
+     <aside id="sidebar" class="w-64 bg-gradient-to-b from-slate-800 to-slate-900 text-white flex-shrink-0 flex flex-col">
+      <div class="p-5 border-b border-slate-700">
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center">
+         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+         </svg>
+        </div>
+        <div>
+         <h2 id="sidebar-koperasi" class="font-bold text-sm">Koperasi Siswa</h2>
+         <p class="text-xs text-slate-400">SMAN 1 Tolitoli</p>
+        </div>
+       </div>
+      </div>
+      <nav class="flex-1 p-4 space-y-1"><button onclick="showSection('dashboard')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-500/20 text-emerald-400" data-section="dashboard">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg><span class="font-medium">Dashboard</span> </button> <button onclick="showSection('products')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50" data-section="products">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg><span class="font-medium">Produk</span> </button> <button onclick="showSection('members')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50" data-section="members">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg><span class="font-medium">Anggota</span> </button> <button onclick="showSection('transactions')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50" data-section="transactions">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+        </svg><span class="font-medium">Transaksi</span> </button> <button onclick="showSection('pos')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50" data-section="pos">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg><span class="font-medium">Kasir (POS)</span> </button> <button onclick="showSection('reports')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-700/50" data-section="reports">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg><span class="font-medium">Laporan</span> </button>
+      </nav>
+      <div class="p-4 border-t border-slate-700"><button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg><span class="font-medium">Keluar</span> </button>
+      </div>
+     </aside><!-- Main Content -->
+     <main class="flex-1 overflow-auto"><!-- Header -->
+      <header class="bg-white shadow-sm border-b border-slate-200 px-6 py-4 sticky top-0 z-10">
+       <div class="flex items-center justify-between">
+        <div>
+         <h1 id="page-title" class="text-xl font-bold text-slate-800">Dashboard</h1>
+         <p id="welcome-text" class="text-sm text-slate-500">Selamat Datang di Sistem Koperasi</p>
+        </div>
+        <div class="flex items-center gap-4">
+         <div class="text-right">
+          <p class="text-sm font-medium text-slate-700">Administrator</p>
+          <p class="text-xs text-slate-500" id="current-date"></p>
+         </div>
+         <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-full flex items-center justify-center text-white font-bold">
+          A
+         </div>
+        </div>
+       </div>
+      </header><!-- Content Sections -->
+      <div class="p-6"><!-- Dashboard Section -->
+       <section id="section-dashboard" class="fade-in">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+         <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl p-6 text-white card-hover shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+           <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+           </div><span class="text-emerald-100 text-sm">Hari Ini</span>
+          </div>
+          <p class="text-3xl font-bold" id="stat-revenue">Rp 0</p>
+          <p class="text-emerald-100 text-sm mt-1">Total Penjualan</p>
+         </div>
+         <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white card-hover shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+           <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+           </div><span class="text-blue-100 text-sm">Tersedia</span>
+          </div>
+          <p class="text-3xl font-bold" id="stat-products">0</p>
+          <p class="text-blue-100 text-sm mt-1">Total Produk</p>
+         </div>
+         <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 text-white card-hover shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+           <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+           </div><span class="text-purple-100 text-sm">Aktif</span>
+          </div>
+          <p class="text-3xl font-bold" id="stat-members">0</p>
+          <p class="text-purple-100 text-sm mt-1">Total Anggota</p>
+         </div>
+         <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 text-white card-hover shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+           <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+           </div><span class="text-orange-100 text-sm">Bulan Ini</span>
+          </div>
+          <p class="text-3xl font-bold" id="stat-transactions">0</p>
+          <p class="text-orange-100 text-sm mt-1">Total Transaksi</p>
+         </div>
+        </div><!-- Recent Transactions -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+         <h3 class="text-lg font-bold text-slate-800 mb-4">Transaksi Terbaru</h3>
+         <div id="recent-transactions" class="space-y-3">
+          <p class="text-slate-500 text-center py-8">Belum ada transaksi</p>
+         </div>
+        </div>
+       </section><!-- Products Section -->
+       <section id="section-products" class="hidden fade-in">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+         <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-bold text-slate-800">Daftar Produk</h3><button onclick="showModal('product-modal')" class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-2 rounded-xl font-medium hover:from-emerald-600 hover:to-teal-700 transition flex items-center gap-2">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+           </svg> Tambah Produk </button>
+         </div>
+         <div class="overflow-x-auto">
+          <table class="w-full">
+           <thead>
+            <tr class="border-b border-slate-200">
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Nama Produk</th>
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Kategori</th>
+             <th class="text-right py-3 px-4 text-sm font-semibold text-slate-600">Harga</th>
+             <th class="text-right py-3 px-4 text-sm font-semibold text-slate-600">Stok</th>
+             <th class="text-center py-3 px-4 text-sm font-semibold text-slate-600">Aksi</th>
+            </tr>
+           </thead>
+           <tbody id="products-table">
+            <tr>
+             <td colspan="5" class="text-center py-8 text-slate-500">Belum ada produk</td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+        </div>
+       </section><!-- Members Section -->
+       <section id="section-members" class="hidden fade-in">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+         <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-bold text-slate-800">Daftar Anggota</h3><button onclick="showModal('member-modal')" class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-2 rounded-xl font-medium hover:from-emerald-600 hover:to-teal-700 transition flex items-center gap-2">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+           </svg> Tambah Anggota </button>
+         </div>
+         <div class="overflow-x-auto">
+          <table class="w-full">
+           <thead>
+            <tr class="border-b border-slate-200">
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">ID Anggota</th>
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Nama</th>
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Kelas</th>
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">No. HP</th>
+             <th class="text-center py-3 px-4 text-sm font-semibold text-slate-600">Aksi</th>
+            </tr>
+           </thead>
+           <tbody id="members-table">
+            <tr>
+             <td colspan="5" class="text-center py-8 text-slate-500">Belum ada anggota</td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+        </div>
+       </section><!-- Transactions Section -->
+       <section id="section-transactions" class="hidden fade-in">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+         <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-bold text-slate-800">Riwayat Transaksi</h3>
+         </div>
+         <div class="overflow-x-auto">
+          <table class="w-full">
+           <thead>
+            <tr class="border-b border-slate-200">
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Tanggal</th>
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Tipe</th>
+             <th class="text-left py-3 px-4 text-sm font-semibold text-slate-600">Item</th>
+             <th class="text-right py-3 px-4 text-sm font-semibold text-slate-600">Total</th>
+            </tr>
+           </thead>
+           <tbody id="transactions-table">
+            <tr>
+             <td colspan="4" class="text-center py-8 text-slate-500">Belum ada transaksi</td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+        </div>
+       </section><!-- POS Section -->
+       <section id="section-pos" class="hidden fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+         <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Pilih Produk</h3>
+          <div class="mb-4"><input type="text" id="pos-search" placeholder="Cari produk..." class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+          </div>
+          <div id="pos-products" class="grid grid-cols-2 md:grid-cols-3 gap-4 max-h-96 overflow-y-auto">
+           <p class="col-span-full text-center py-8 text-slate-500">Belum ada produk tersedia</p>
+          </div>
+         </div>
+         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Keranjang</h3>
+          <div id="pos-cart" class="space-y-3 max-h-64 overflow-y-auto mb-4">
+           <p class="text-slate-500 text-center py-4">Keranjang kosong</p>
+          </div>
+          <div class="border-t border-slate-200 pt-4">
+           <div class="flex justify-between items-center mb-4"><span class="text-lg font-semibold text-slate-700">Total:</span> <span id="pos-total" class="text-2xl font-bold text-emerald-600">Rp 0</span>
+           </div><button onclick="processTransaction()" id="btn-process" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white py-3 rounded-xl font-semibold hover:from-emerald-600 hover:to-teal-700 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled> Proses Transaksi </button>
+          </div>
+         </div>
+        </div>
+       </section><!-- Reports Section -->
+       <section id="section-reports" class="hidden fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Ringkasan Penjualan</h3>
+          <div class="space-y-4">
+           <div class="flex justify-between items-center p-4 bg-slate-50 rounded-xl"><span class="text-slate-600">Total Penjualan (Bulan Ini)</span> <span id="report-monthly-sales" class="font-bold text-emerald-600">Rp 0</span>
+           </div>
+           <div class="flex justify-between items-center p-4 bg-slate-50 rounded-xl"><span class="text-slate-600">Jumlah Transaksi</span> <span id="report-total-transactions" class="font-bold text-blue-600">0</span>
+           </div>
+           <div class="flex justify-between items-center p-4 bg-slate-50 rounded-xl"><span class="text-slate-600">Rata-rata per Transaksi</span> <span id="report-avg-transaction" class="font-bold text-purple-600">Rp 0</span>
+           </div>
+          </div>
+         </div>
+         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Stok Rendah</h3>
+          <div id="low-stock-list" class="space-y-3">
+           <p class="text-slate-500 text-center py-4">Tidak ada produk dengan stok rendah</p>
+          </div>
+         </div>
+        </div>
+       </section>
+      </div>
+     </main>
+    </div>
+   </div><!-- Product Modal -->
+   <div id="product-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md fade-in">
+     <div class="p-6 border-b border-slate-200">
+      <h3 class="text-lg font-bold text-slate-800">Tambah Produk Baru</h3>
+     </div>
+     <form id="product-form" class="p-6 space-y-4">
+      <div><label for="product-name" class="block text-sm font-medium text-slate-700 mb-2">Nama Produk</label> <input type="text" id="product-name" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+      </div>
+      <div><label for="product-category" class="block text-sm font-medium text-slate-700 mb-2">Kategori</label> <select id="product-category" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"> <option value="">Pilih Kategori</option> <option value="Makanan">Makanan</option> <option value="Minuman">Minuman</option> <option value="Alat Tulis">Alat Tulis</option> <option value="Seragam">Seragam</option> <option value="Lainnya">Lainnya</option> </select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+       <div><label for="product-price" class="block text-sm font-medium text-slate-700 mb-2">Harga (Rp)</label> <input type="number" id="product-price" required min="0" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+       </div>
+       <div><label for="product-stock" class="block text-sm font-medium text-slate-700 mb-2">Stok</label> <input type="number" id="product-stock" required min="0" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+       </div>
+      </div>
+      <div class="flex gap-3 pt-4"><button type="button" onclick="hideModal('product-modal')" class="flex-1 px-4 py-3 border border-slate-300 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition"> Batal </button> <button type="submit" id="btn-save-product" class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-3 rounded-xl font-medium hover:from-emerald-600 hover:to-teal-700 transition"> Simpan </button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Member Modal -->
+   <div id="member-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md fade-in">
+     <div class="p-6 border-b border-slate-200">
+      <h3 class="text-lg font-bold text-slate-800">Tambah Anggota Baru</h3>
+     </div>
+     <form id="member-form" class="p-6 space-y-4">
+      <div><label for="member-id" class="block text-sm font-medium text-slate-700 mb-2">ID Anggota</label> <input type="text" id="member-id" required placeholder="Contoh: A001" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+      </div>
+      <div><label for="member-name" class="block text-sm font-medium text-slate-700 mb-2">Nama Lengkap</label> <input type="text" id="member-name" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+      </div>
+      <div><label for="member-class" class="block text-sm font-medium text-slate-700 mb-2">Kelas</label> <select id="member-class" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"> <option value="">Pilih Kelas</option> <option value="X-1">X-1</option> <option value="X-2">X-2</option> <option value="X-3">X-3</option> <option value="XI-IPA-1">XI-IPA-1</option> <option value="XI-IPA-2">XI-IPA-2</option> <option value="XI-IPS-1">XI-IPS-1</option> <option value="XI-IPS-2">XI-IPS-2</option> <option value="XII-IPA-1">XII-IPA-1</option> <option value="XII-IPA-2">XII-IPA-2</option> <option value="XII-IPS-1">XII-IPS-1</option> <option value="XII-IPS-2">XII-IPS-2</option> <option value="Guru/Staff">Guru/Staff</option> </select>
+      </div>
+      <div><label for="member-phone" class="block text-sm font-medium text-slate-700 mb-2">No. HP</label> <input type="tel" id="member-phone" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+      </div>
+      <div class="flex gap-3 pt-4"><button type="button" onclick="hideModal('member-modal')" class="flex-1 px-4 py-3 border border-slate-300 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition"> Batal </button> <button type="submit" id="btn-save-member" class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-3 rounded-xl font-medium hover:from-emerald-600 hover:to-teal-700 transition"> Simpan </button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Delete Confirmation Modal -->
+   <div id="delete-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm fade-in p-6">
+     <div class="text-center">
+      <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+       <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+       </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-800 mb-2">Konfirmasi Hapus</h3>
+      <p id="delete-message" class="text-slate-600 mb-6">Apakah Anda yakin ingin menghapus item ini?</p>
+      <div class="flex gap-3"><button onclick="hideModal('delete-modal')" class="flex-1 px-4 py-3 border border-slate-300 rounded-xl font-medium text-slate-700 hover:bg-slate-50 transition"> Batal </button> <button id="btn-confirm-delete" class="flex-1 bg-red-500 text-white px-4 py-3 rounded-xl font-medium hover:bg-red-600 transition"> Hapus </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Toast Container -->
+   <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+  </div>
+  <script>
+    // App State
+    let allData = [];
+    let cart = [];
+    let deleteCallback = null;
+
+    // Default Config
+    const defaultConfig = {
+      school_name: 'SMA Negeri 1 Tolitoli',
+      koperasi_name: 'Koperasi Siswa',
+      welcome_text: 'Selamat Datang di Sistem Koperasi',
+      primary_color: '#10b981',
+      secondary_color: '#1e3a5f',
+      background_color: '#f1f5f9',
+      text_color: '#1e293b',
+      accent_color: '#14b8a6'
+    };
+
+    // Data Handler for Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        allData = data;
+        updateDashboardStats();
+        renderProducts();
+        renderMembers();
+        renderTransactions();
+        renderPOSProducts();
+        renderReports();
+      }
+    };
+
+    // Initialize SDKs
+    async function initApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            const schoolName = config.school_name || defaultConfig.school_name;
+            const koperasiName = config.koperasi_name || defaultConfig.koperasi_name;
+            const welcomeText = config.welcome_text || defaultConfig.welcome_text;
+
+            document.getElementById('login-school-name').textContent = schoolName;
+            document.getElementById('login-koperasi-name').textContent = koperasiName;
+            document.getElementById('sidebar-koperasi').textContent = koperasiName;
+            document.getElementById('welcome-text').textContent = welcomeText;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+              },
+              {
+                get: () => config.secondary_color || defaultConfig.secondary_color,
+                set: (v) => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+              },
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['school_name', config.school_name || defaultConfig.school_name],
+            ['koperasi_name', config.koperasi_name || defaultConfig.koperasi_name],
+            ['welcome_text', config.welcome_text || defaultConfig.welcome_text]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          showToast('Gagal menghubungkan ke database', 'error');
+        }
+      }
+
+      // Set current date
+      const now = new Date();
+      document.getElementById('current-date').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    // Login Handler
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if (username === 'admin' && password === 'admin123') {
+        document.getElementById('login-page').classList.add('hidden');
+        document.getElementById('dashboard-page').classList.remove('hidden');
+        document.getElementById('login-error').classList.add('hidden');
+        showToast('Login berhasil! Selamat datang.', 'success');
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    });
+
+    // Logout
+    function logout() {
+      document.getElementById('dashboard-page').classList.add('hidden');
+      document.getElementById('login-page').classList.remove('hidden');
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      cart = [];
+      updateCart();
+    }
+
+    // Show Section
+    function showSection(section) {
+      document.querySelectorAll('[id^="section-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`section-${section}`).classList.remove('hidden');
+
+      document.querySelectorAll('[data-section]').forEach(btn => {
+        btn.classList.remove('bg-emerald-500/20', 'text-emerald-400');
+        btn.classList.add('text-slate-300', 'hover:bg-slate-700/50');
+      });
+      document.querySelector(`[data-section="${section}"]`).classList.add('bg-emerald-500/20', 'text-emerald-400');
+      document.querySelector(`[data-section="${section}"]`).classList.remove('text-slate-300', 'hover:bg-slate-700/50');
+
+      const titles = {
+        dashboard: 'Dashboard',
+        products: 'Manajemen Produk',
+        members: 'Manajemen Anggota',
+        transactions: 'Riwayat Transaksi',
+        pos: 'Kasir (Point of Sale)',
+        reports: 'Laporan'
+      };
+      document.getElementById('page-title').textContent = titles[section] || 'Dashboard';
+    }
+
+    // Modal Functions
+    function showModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function hideModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      if (id === 'product-modal') {
+        document.getElementById('product-form').reset();
+      } else if (id === 'member-modal') {
+        document.getElementById('member-form').reset();
+      }
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 ${
+        type === 'success' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'
+      }`;
+      toast.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          ${type === 'success' 
+            ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>'
+            : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>'}
+        </svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Format Currency
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(amount);
+    }
+
+    // Get Data by Type
+    function getProducts() {
+      return allData.filter(d => d.type === 'product');
+    }
+
+    function getMembers() {
+      return allData.filter(d => d.type === 'member');
+    }
+
+    function getTransactions() {
+      return allData.filter(d => d.type === 'transaction');
+    }
+
+    // Update Dashboard Stats
+    function updateDashboardStats() {
+      const products = getProducts();
+      const members = getMembers();
+      const transactions = getTransactions();
+
+      const today = new Date().toISOString().split('T')[0];
+      const todayTransactions = transactions.filter(t => t.transaction_date && t.transaction_date.startsWith(today));
+      const todayRevenue = todayTransactions.reduce((sum, t) => sum + (t.transaction_amount || 0), 0);
+
+      document.getElementById('stat-revenue').textContent = formatCurrency(todayRevenue);
+      document.getElementById('stat-products').textContent = products.length;
+      document.getElementById('stat-members').textContent = members.length;
+      document.getElementById('stat-transactions').textContent = transactions.length;
+
+      // Recent transactions
+      const recentContainer = document.getElementById('recent-transactions');
+      const recent = transactions.slice(-5).reverse();
+      
+      if (recent.length === 0) {
+        recentContainer.innerHTML = '<p class="text-slate-500 text-center py-8">Belum ada transaksi</p>';
+      } else {
+        recentContainer.innerHTML = recent.map(t => `
+          <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+            <div>
+              <p class="font-medium text-slate-700">${t.transaction_items || '-'}</p>
+              <p class="text-sm text-slate-500">${t.transaction_date ? new Date(t.transaction_date).toLocaleString('id-ID') : '-'}</p>
+            </div>
+            <span class="font-semibold text-emerald-600">${formatCurrency(t.transaction_amount || 0)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Render Products
+    function renderProducts() {
+      const products = getProducts();
+      const tbody = document.getElementById('products-table');
+      
+      if (products.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-slate-500">Belum ada produk</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = products.map(p => `
+        <tr class="border-b border-slate-100 hover:bg-slate-50">
+          <td class="py-3 px-4 font-medium text-slate-800">${p.name || '-'}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-sm">${p.category || '-'}</span>
+          </td>
+          <td class="py-3 px-4 text-right font-medium">${formatCurrency(p.price || 0)}</td>
+          <td class="py-3 px-4 text-right">
+            <span class="${(p.stock || 0) < 10 ? 'text-red-500 font-semibold' : 'text-slate-700'}">${p.stock || 0}</span>
+          </td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="confirmDelete('${p.__backendId}', 'product', '${p.name}')" 
+              class="text-red-500 hover:text-red-700 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Render Members
+    function renderMembers() {
+      const members = getMembers();
+      const tbody = document.getElementById('members-table');
+      
+      if (members.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-slate-500">Belum ada anggota</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = members.map(m => `
+        <tr class="border-b border-slate-100 hover:bg-slate-50">
+          <td class="py-3 px-4 font-mono text-sm">${m.member_id || '-'}</td>
+          <td class="py-3 px-4 font-medium text-slate-800">${m.member_name || '-'}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-lg text-sm">${m.member_class || '-'}</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">${m.member_phone || '-'}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="confirmDelete('${m.__backendId}', 'member', '${m.member_name}')" 
+              class="text-red-500 hover:text-red-700 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Render Transactions
+    function renderTransactions() {
+      const transactions = getTransactions();
+      const tbody = document.getElementById('transactions-table');
+      
+      if (transactions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-500">Belum ada transaksi</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = transactions.slice().reverse().map(t => `
+        <tr class="border-b border-slate-100 hover:bg-slate-50">
+          <td class="py-3 px-4 text-slate-600">${t.transaction_date ? new Date(t.transaction_date).toLocaleString('id-ID') : '-'}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-sm">${t.transaction_type || 'Penjualan'}</span>
+          </td>
+          <td class="py-3 px-4 text-slate-700">${t.transaction_items || '-'}</td>
+          <td class="py-3 px-4 text-right font-semibold text-emerald-600">${formatCurrency(t.transaction_amount || 0)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Render POS Products
+    function renderPOSProducts() {
+      const products = getProducts().filter(p => (p.stock || 0) > 0);
+      const container = document.getElementById('pos-products');
+      
+      if (products.length === 0) {
+        container.innerHTML = '<p class="col-span-full text-center py-8 text-slate-500">Belum ada produk tersedia</p>';
+        return;
+      }
+
+      container.innerHTML = products.map(p => `
+        <button onclick="addToCart('${p.__backendId}')" 
+          class="p-4 border border-slate-200 rounded-xl hover:border-emerald-500 hover:bg-emerald-50 transition text-left card-hover">
+          <p class="font-medium text-slate-800 truncate">${p.name || '-'}</p>
+          <p class="text-emerald-600 font-semibold mt-1">${formatCurrency(p.price || 0)}</p>
+          <p class="text-xs text-slate-500 mt-1">Stok: ${p.stock || 0}</p>
+        </button>
+      `).join('');
+    }
+
+    // POS Search
+    document.getElementById('pos-search').addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase();
+      const products = getProducts().filter(p => 
+        (p.stock || 0) > 0 && (p.name || '').toLowerCase().includes(query)
+      );
+      const container = document.getElementById('pos-products');
+      
+      if (products.length === 0) {
+        container.innerHTML = '<p class="col-span-full text-center py-8 text-slate-500">Produk tidak ditemukan</p>';
+        return;
+      }
+
+      container.innerHTML = products.map(p => `
+        <button onclick="addToCart('${p.__backendId}')" 
+          class="p-4 border border-slate-200 rounded-xl hover:border-emerald-500 hover:bg-emerald-50 transition text-left card-hover">
+          <p class="font-medium text-slate-800 truncate">${p.name || '-'}</p>
+          <p class="text-emerald-600 font-semibold mt-1">${formatCurrency(p.price || 0)}</p>
+          <p class="text-xs text-slate-500 mt-1">Stok: ${p.stock || 0}</p>
+        </button>
+      `).join('');
+    });
+
+    // Add to Cart
+    function addToCart(productId) {
+      const product = allData.find(d => d.__backendId === productId);
+      if (!product) return;
+
+      const existingItem = cart.find(item => item.id === productId);
+      if (existingItem) {
+        if (existingItem.qty < (product.stock || 0)) {
+          existingItem.qty++;
+        } else {
+          showToast('Stok tidak mencukupi!', 'error');
+          return;
+        }
+      } else {
+        cart.push({
+          id: productId,
+          name: product.name,
+          price: product.price || 0,
+          qty: 1
+        });
+      }
+      updateCart();
+    }
+
+    // Update Cart
+    function updateCart() {
+      const container = document.getElementById('pos-cart');
+      const totalEl = document.getElementById('pos-total');
+      const btnProcess = document.getElementById('btn-process');
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-slate-500 text-center py-4">Keranjang kosong</p>';
+        totalEl.textContent = 'Rp 0';
+        btnProcess.disabled = true;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+          <div class="flex-1">
+            <p class="font-medium text-slate-800 text-sm">${item.name}</p>
+            <p class="text-xs text-slate-500">${formatCurrency(item.price)} x ${item.qty}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 bg-slate-200 rounded-full flex items-center justify-center hover:bg-slate-300">-</button>
+            <span class="font-medium">${item.qty}</span>
+            <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 bg-emerald-500 text-white rounded-full flex items-center justify-center hover:bg-emerald-600">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      totalEl.textContent = formatCurrency(total);
+      btnProcess.disabled = false;
+    }
+
+    // Update Cart Quantity
+    function updateCartQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      const product = allData.find(d => d.__backendId === productId);
+      item.qty += delta;
+
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      } else if (product && item.qty > (product.stock || 0)) {
+        item.qty = product.stock || 0;
+        showToast('Stok tidak mencukupi!', 'error');
+      }
+
+      updateCart();
+    }
+
+    // Process Transaction
+    async function processTransaction() {
+      if (cart.length === 0 || !window.dataSdk) return;
+
+      if (allData.length >= 999) {
+        showToast('Batas data tercapai (999). Hapus beberapa data terlebih dahulu.', 'error');
+        return;
+      }
+
+      const btnProcess = document.getElementById('btn-process');
+      btnProcess.disabled = true;
+      btnProcess.textContent = 'Memproses...';
+
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const itemNames = cart.map(item => `${item.name} (${item.qty})`).join(', ');
+
+      // Create transaction
+      const transactionResult = await window.dataSdk.create({
+        type: 'transaction',
+        transaction_date: new Date().toISOString(),
+        transaction_type: 'Penjualan',
+        transaction_amount: total,
+        transaction_items: itemNames,
+        created_at: new Date().toISOString()
+      });
+
+      if (!transactionResult.isOk) {
+        showToast('Gagal menyimpan transaksi!', 'error');
+        btnProcess.disabled = false;
+        btnProcess.textContent = 'Proses Transaksi';
+        return;
+      }
+
+      // Update product stocks
+      for (const item of cart) {
+        const product = allData.find(d => d.__backendId === item.id);
+        if (product) {
+          const newStock = Math.max(0, (product.stock || 0) - item.qty);
+          await window.dataSdk.update({
+            ...product,
+            stock: newStock
+          });
+        }
+      }
+
+      cart = [];
+      updateCart();
+      showToast('Transaksi berhasil!', 'success');
+      btnProcess.textContent = 'Proses Transaksi';
+    }
+
+    // Render Reports
+    function renderReports() {
+      const transactions = getTransactions();
+      const products = getProducts();
+      
+      const now = new Date();
+      const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
+      const monthTransactions = transactions.filter(t => t.transaction_date && t.transaction_date >= monthStart);
+      
+      const monthlySales = monthTransactions.reduce((sum, t) => sum + (t.transaction_amount || 0), 0);
+      const avgTransaction = monthTransactions.length > 0 ? monthlySales / monthTransactions.length : 0;
+
+      document.getElementById('report-monthly-sales').textContent = formatCurrency(monthlySales);
+      document.getElementById('report-total-transactions').textContent = monthTransactions.length;
+      document.getElementById('report-avg-transaction').textContent = formatCurrency(avgTransaction);
+
+      // Low stock products
+      const lowStock = products.filter(p => (p.stock || 0) < 10);
+      const lowStockContainer = document.getElementById('low-stock-list');
+      
+      if (lowStock.length === 0) {
+        lowStockContainer.innerHTML = '<p class="text-slate-500 text-center py-4">Tidak ada produk dengan stok rendah</p>';
+      } else {
+        lowStockContainer.innerHTML = lowStock.map(p => `
+          <div class="flex items-center justify-between p-3 bg-red-50 rounded-xl">
+            <span class="text-slate-700">${p.name}</span>
+            <span class="text-red-500 font-semibold">Stok: ${p.stock || 0}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Product Form
+    document.getElementById('product-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!window.dataSdk) return;
+
+      if (allData.length >= 999) {
+        showToast('Batas data tercapai (999). Hapus beberapa data terlebih dahulu.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-save-product');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const result = await window.dataSdk.create({
+        type: 'product',
+        name: document.getElementById('product-name').value,
+        category: document.getElementById('product-category').value,
+        price: parseInt(document.getElementById('product-price').value) || 0,
+        stock: parseInt(document.getElementById('product-stock').value) || 0,
+        created_at: new Date().toISOString()
+      });
+
+      if (result.isOk) {
+        showToast('Produk berhasil ditambahkan!', 'success');
+        hideModal('product-modal');
+      } else {
+        showToast('Gagal menambahkan produk!', 'error');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Simpan';
+    });
+
+    // Member Form
+    document.getElementById('member-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!window.dataSdk) return;
+
+      if (allData.length >= 999) {
+        showToast('Batas data tercapai (999). Hapus beberapa data terlebih dahulu.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-save-member');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const result = await window.dataSdk.create({
+        type: 'member',
+        member_id: document.getElementById('member-id').value,
+        member_name: document.getElementById('member-name').value,
+        member_class: document.getElementById('member-class').value,
+        member_phone: document.getElementById('member-phone').value || '',
+        created_at: new Date().toISOString()
+      });
+
+      if (result.isOk) {
+        showToast('Anggota berhasil ditambahkan!', 'success');
+        hideModal('member-modal');
+      } else {
+        showToast('Gagal menambahkan anggota!', 'error');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Simpan';
+    });
+
+    // Confirm Delete
+    function confirmDelete(id, type, name) {
+      document.getElementById('delete-message').textContent = `Apakah Anda yakin ingin menghapus "${name}"?`;
+      deleteCallback = async () => {
+        const item = allData.find(d => d.__backendId === id);
+        if (item && window.dataSdk) {
+          const result = await window.dataSdk.delete(item);
+          if (result.isOk) {
+            showToast(`${type === 'product' ? 'Produk' : 'Anggota'} berhasil dihapus!`, 'success');
+          } else {
+            showToast('Gagal menghapus data!', 'error');
+          }
+        }
+        hideModal('delete-modal');
+      };
+      showModal('delete-modal');
+    }
+
+    document.getElementById('btn-confirm-delete').addEventListener('click', function() {
+      if (deleteCallback) deleteCallback();
+    });
+
+    // Initialize App
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bc85303354640f7',t:'MTc2ODE3NTUwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
